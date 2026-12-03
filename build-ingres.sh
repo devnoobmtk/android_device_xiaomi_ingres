@@ -19,7 +19,7 @@
 #   GAPPS=0            build vanilla tanpa GApps
 #   GAPPS=both         build dua-duanya berurutan (GApps lalu vanilla)
 #   GOOGLE_SETUP=1     tetap pasang Pixel/Google Setup (default: dibuang, crash di LOS 24)
-#   MAINTAINER=nama    nama maintainer di versi ROM & nama zip (default: kingD2N)
+#   MAINTAINER=nama    nama maintainer di versi ROM & nama zip (default: devnoobmtk)
 #   SIGN=0             build test-keys (default: ditandatangani kunci pribadi di ~/.ingres-keys)
 #   KEYS_DIR=folder    lokasi kunci pribadi (default: ~/.ingres-keys, BACKUP folder ini!)
 #   DECRYPT=0          /data terenkripsi seperti biasa (default: decrypt)
@@ -37,7 +37,7 @@ SRC="${SRC:-$HOME/los24}"
 VARIANT="${VARIANT:-user}"
 SESSION="los24"
 LOG="$HOME/build.log"
-MANIFEST_URL="https://raw.githubusercontent.com/kingD2N/android_device_xiaomi_ingres-old/lineage-24.0/local_manifests/ingres.xml"
+MANIFEST_URL="https://raw.githubusercontent.com/devnoobmtk/android_device_xiaomi_ingres/lineage-24.0/local_manifests/ingres.xml"
 HASIL_DIR="$HOME/hasil-los24"
 SCRIPT="$(readlink -f "$0")"
 CMD="${1:-all}"
@@ -104,7 +104,7 @@ if [ -z "${TMUX:-}" ] && [ -z "${STY:-}" ] && [ "$CMD" != "clean" ] && [ "$CMD" 
         err "Sesi '$SESSION' sudah ada (satu build per akun). Masuk dengan: byobu attach -t $SESSION"
         exit 1
     fi
-    envs="SRC='$SRC' VARIANT='$VARIANT' GOOGLE_INSTALLER='${GOOGLE_INSTALLER:-0}' GOOGLE_SETUP='${GOOGLE_SETUP:-0}' MAINTAINER='${MAINTAINER:-kingD2N}' SIGN='${SIGN:-1}' KEYS_DIR='${KEYS_DIR:-}' GAPPS='${GAPPS:-1}' DECRYPT='${DECRYPT:-1}' AOD_FADE_MS='${AOD_FADE_MS:-500}' DV_TMAX='${DV_TMAX:-800}' GOFILE='${GOFILE:-1}' GOFILE_TOKEN='${GOFILE_TOKEN:-}' JOBS='${JOBS:-}'"
+    envs="SRC='$SRC' VARIANT='$VARIANT' GOOGLE_INSTALLER='${GOOGLE_INSTALLER:-0}' GOOGLE_SETUP='${GOOGLE_SETUP:-0}' MAINTAINER='${MAINTAINER:-devnoobmtk}' SIGN='${SIGN:-1}' KEYS_DIR='${KEYS_DIR:-}' GAPPS='${GAPPS:-1}' DECRYPT='${DECRYPT:-1}' AOD_FADE_MS='${AOD_FADE_MS:-500}' DV_TMAX='${DV_TMAX:-800}' GOFILE='${GOFILE:-1}' GOFILE_TOKEN='${GOFILE_TOKEN:-}' JOBS='${JOBS:-}'"
     byobu new-session -d -s "$SESSION" "$envs bash '$SCRIPT' $CMD; echo; echo 'Selesai. Tekan Enter untuk menutup.'; read"
     ok "Build berjalan di sesi byobu '$SESSION' (aman kalau Termius ditutup)."
     echo "   Lihat layar build : byobu attach -t $SESSION   (keluar lagi: F6)"
@@ -123,8 +123,8 @@ check_tools() {
         export PATH="$HOME/bin:$PATH"
     fi
     [ -z "$miss" ] || { err "Alat belum terpasang di server:$miss (minta pemilik server memasangnya)"; exit 1; }
-    git config --global user.name >/dev/null || git config --global user.name "kingD2N"
-    git config --global user.email >/dev/null || git config --global user.email "114895723+kingD2N@users.noreply.github.com"
+    git config --global user.name >/dev/null || git config --global user.name "devnoobmtk"
+    git config --global user.email >/dev/null || git config --global user.email "devnoobmtk@users.noreply.github.com"
     git lfs install >/dev/null 2>&1 || true
     CCACHE_EXEC="$(command -v ccache)"
     export USE_CCACHE=1 CCACHE_EXEC CCACHE_DIR="${CCACHE_DIR:-$HOME/.ccache}"
@@ -652,7 +652,7 @@ fix_kernel_headers() {
 # --------------------------------------------------------- tanda tangan
 # Nama maintainer: tampil di versi LineageOS (Setelan -> Tentang ponsel) dan nama zip
 # (lineage-24.0-<tanggal>-UNOFFICIAL-<nama>-ingres.zip), plus ro.build.user/host.
-MAINTAINER="${MAINTAINER:-kingD2N}"
+MAINTAINER="${MAINTAINER:-devnoobmtk}"
 set_maintainer() {
     export BUILD_USERNAME="$MAINTAINER" BUILD_HOSTNAME="$MAINTAINER"
     if grep -rqs TARGET_UNOFFICIAL_BUILD_ID vendor/lineage/config/; then

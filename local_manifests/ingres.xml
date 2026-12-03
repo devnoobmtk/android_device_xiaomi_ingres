@@ -5,11 +5,12 @@
 -->
 <manifest>
   <remote name="d2n" fetch="https://github.com/kingD2N" />
+  <remote name="devnoob" fetch="https://github.com/devnoobmtk" />
   <remote name="los" fetch="https://github.com/LineageOS" />
   <remote name="muppets" fetch="https://github.com/TheMuppets" />
 
-  <!-- Device // ingres -->
-  <project name="android_device_xiaomi_ingres-old" path="device/xiaomi/ingres" remote="d2n" revision="lineage-24.0" />
+  <!-- Device // ingres (our fork) -->
+  <project name="android_device_xiaomi_ingres" path="device/xiaomi/ingres" remote="devnoob" revision="lineage-24.0" />
   <!-- Device // common -->
   <project name="Ingres_device_xiaomi_sm8450-common" path="device/xiaomi/sm8450-common" remote="d2n" revision="lineage-24.0" />
   <project name="android_hardware_xiaomi" path="hardware/xiaomi" remote="los" revision="lineage-24.0" />
